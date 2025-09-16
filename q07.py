@@ -1,30 +1,22 @@
-from collections import Counter
+import csv
 
-street_names = [
-    "תירוש",
-    "תירוש",
-    "שדות מיכה",
-    "שדות מיכה",
-    "גפן",
-    "גפן",
-    "שקד",
-    "השקד",
-    "ערבה",
-    "הערבה",
-    "אורן",
-    "האורן",
-    "תאנה",
-    "התאנה",
-    "רימון",
-    "הרימון",
-    "אלה",
-    "האלה",
-    "צפצפה",
-    "הצפצפה"
-]
+file = "targil1/names calles.csv"
 
-counter = Counter(street_names)
-top_10 = counter.most_common(10)
+data = {}
 
+with open(file, newline='', encoding='latin1') as csvfile:
+    reader = csv.DictReader(csvfile)
+    for row in reader:
+        key = row['street_name']
+        if key in data:
+            data[key] += 1
+        else:
+            data[key] = 1
+
+sorted_data = sorted(data.items(), key=lambda x: x[1], reverse=True)
+
+top_10 = sorted_data[:10]
+
+print("Top 10 most common street names:")
 for name, count in top_10:
-    print(f"{name}: {count}")
+    print(f"Street: {name}, Count: {count}")
